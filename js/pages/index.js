@@ -1,17 +1,26 @@
 document.addEventListener('DOMContentLoaded', () => {
-  document.querySelectorAll("[id^=fave-]").forEach(checkbox => {
-    checkbox.addEventListener('click', (event) => {
-      const playlistName = event.target.id.replace('fave-', '');
-      const isFavourite = event.target.checked;
-      localStorage.setItem(playlistName, isFavourite);
+  const favouriteStyle = 'fa-solid fa-heart';
+  const notFavouriteStyle = 'fa-regular fa-heart'
+  document.querySelectorAll("[id^=fave-]").forEach(icon => {
+    icon.addEventListener('click', (event) => {
+      const iconElement = event.target;
+      const playlistName = iconElement.id.replace('fave-', '');
+      const isAlreadyFavourite = localStorage.getItem(playlistName) === 'true';
+
+      const isNowFavourite = !isAlreadyFavourite; // toggle the boolean value using !
+      // https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Conditional_operator
+      // read below as
+      // if isNowFavourite set the className to favouriteStyle, else set it to notFavouriteStyle
+      icon.className = isNowFavourite ? favouriteStyle : notFavouriteStyle;
+      console.log(`setting ${playlistName} to be a favourite - ${isNowFavourite}`);
+      localStorage.setItem(playlistName, isNowFavourite);
     })
   });
 
-  document.querySelectorAll("[id^=fave-]").forEach(checkbox => {
-    const playlistName = checkbox.id.replace('fave-', '');
+  document.querySelectorAll("[id^=fave-]").forEach(icon => {
+    const playlistName = icon.id.replace('fave-', '');
     const isFavourite = localStorage.getItem(playlistName) === 'true';
-    console.log(`${playlistName} - is fave - ${isFavourite}`);
-    checkbox.checked = isFavourite;
+    // if isFavourite, set className to 'favouriteStyle', else set it to 'notFavouriteStyle'
+    icon.className = isFavourite ? favouriteStyle : notFavouriteStyle;
   });
-
 });
